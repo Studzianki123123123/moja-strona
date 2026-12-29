@@ -6,7 +6,7 @@
     <title>Korepetytorzy – Sperma</title>
     <meta
       name="description"
-      content="Poznaj naszych korepetytorów. Sprawdź doświadczenie, przedmioty, stawki i opinie uczniów."
+      content="Poznaj naszych korepetytorów online z matematyki podstawowej i rozszerzonej."
     />
 
     <!-- Google Fonts: Poppins -->
@@ -110,29 +110,22 @@
       <!-- Nagłówek podstrony -->
       <section class="page-hero">
         <div class="container">
-          <span class="eyebrow">Zespół</span>
+          <span class="eyebrow">Zespół • Tylko online</span>
           <h1 class="page-title">Nasi korepetytorzy</h1>
           <p class="page-subtitle">
-            Praktycy, studenci kierunków ścisłych i nauczyciele z doświadczeniem.
-            Wybierz przedmiot i dopasuj prowadzącego do swoich celów.
+            Korepetycje online z matematyki. Wybierz poziom, który Cię interesuje.
           </p>
 
           <!-- Filtry -->
           <div class="filter-bar" role="region" aria-label="Filtrowanie korepetytorów">
             <button type="button" class="filter-btn is-active" data-filter="wszystkie">
-              Wszystkie przedmioty
+              Wszystkie poziomy
             </button>
-            <button type="button" class="filter-btn" data-filter="matematyka">
-              Matematyka
+            <button type="button" class="filter-btn" data-filter="podstawowa">
+              Matematyka podstawowa
             </button>
-            <button type="button" class="filter-btn" data-filter="angielski">
-              Język angielski
-            </button>
-            <button type="button" class="filter-btn" data-filter="informatyka">
-              Informatyka
-            </button>
-            <button type="button" class="filter-btn" data-filter="fizyka">
-              Fizyka
+            <button type="button" class="filter-btn" data-filter="rozszerzona">
+              Matematyka rozszerzona
             </button>
           </div>
         </div>
@@ -143,30 +136,28 @@
         <div class="container">
           <div class="tutors-grid" id="tutors-grid">
             <!-- Karta 1 -->
-            <article class="tutor-card" data-subject="matematyka">
+            <article class="tutor-card" data-subject="podstawowa rozszerzona">
               <div class="tutor-card-header">
                 <div class="tutor-avatar" aria-hidden="true">AK</div>
                 <div>
                   <h2 class="tutor-name">Anna Kowalska</h2>
-                  <p class="tutor-role">Matematyka • Matura podstawowa i rozszerzona</p>
+                  <p class="tutor-role">Matematyka podstawowa i rozszerzona</p>
                 </div>
               </div>
 
               <div class="tutor-meta">
                 <span class="badge">Online</span>
-                <span class="badge">Stacjonarnie</span>
                 <span class="tutor-rating">★ 4.9 (42 opinie)</span>
               </div>
 
               <p class="tutor-bio">
-                Magister matematyki z 6-letnim doświadczeniem w przygotowaniu do
-                matury i egzaminu ósmoklasisty. Tłumaczę spokojnie i na
-                konkretnych przykładach.
+                Spokojne tłumaczenie od podstaw, arkusze maturalne i porządkowanie
+                najczęstszych pułapek.
               </p>
 
               <ul class="tutor-details">
                 <li><strong>Doświadczenie:</strong> 6 lat</li>
-                <li><strong>Poziomy:</strong> Szkoła podstawowa, liceum, studia</li>
+                <li><strong>Poziomy:</strong> Podstawowa, rozszerzona</li>
                 <li><strong>Dostępność:</strong> Pon–Czw, 15:00–20:00</li>
               </ul>
 
@@ -174,70 +165,39 @@
                 <div class="tutor-price">
                   <strong>90 zł</strong><span> / 60 min</span>
                 </div>
-                <a href="index.html#kontakt" class="btn-cta">Umów lekcję</a>
+                <button
+                  type="button"
+                  class="btn-cta open-booking"
+                  data-tutor="Anna Kowalska"
+                >
+                  Umów lekcję
+                </button>
               </div>
             </article>
 
             <!-- Karta 2 -->
-            <article class="tutor-card" data-subject="angielski">
-              <div class="tutor-card-header">
-                <div class="tutor-avatar" aria-hidden="true">MN</div>
-                <div>
-                  <h2 class="tutor-name">Michał Nowak</h2>
-                  <p class="tutor-role">Język angielski • Konwersacje i B2/C1</p>
-                </div>
-              </div>
-
-              <div class="tutor-meta">
-                <span class="badge">Online</span>
-                <span class="tutor-rating">★ 5.0 (31 opinii)</span>
-              </div>
-
-              <p class="tutor-bio">
-                Absolwent filologii angielskiej (certyfikat C2). Skupiam się na
-                przełamywaniu bariery językowej, wymowie oraz przygotowaniu do
-                egzaminów FCE i CAE.
-              </p>
-
-              <ul class="tutor-details">
-                <li><strong>Doświadczenie:</strong> 5 lat</li>
-                <li><strong>Poziomy:</strong> A2–C1, Business English</li>
-                <li><strong>Dostępność:</strong> Wt–Sob, 10:00–19:00</li>
-              </ul>
-
-              <div class="tutor-footer">
-                <div class="tutor-price">
-                  <strong>85 zł</strong><span> / 60 min</span>
-                </div>
-                <a href="index.html#kontakt" class="btn-cta">Umów lekcję</a>
-              </div>
-            </article>
-
-            <!-- Karta 3 -->
-            <article class="tutor-card" data-subject="informatyka">
+            <article class="tutor-card" data-subject="rozszerzona podstawowa">
               <div class="tutor-card-header">
                 <div class="tutor-avatar" aria-hidden="true">KZ</div>
                 <div>
                   <h2 class="tutor-name">Konrad Zieliński</h2>
-                  <p class="tutor-role">Informatyka • Python, C++, Algorytmy</p>
+                  <p class="tutor-role">Matematyka rozszerzona i podstawowa</p>
                 </div>
               </div>
 
               <div class="tutor-meta">
                 <span class="badge">Online</span>
-                <span class="badge">Stacjonarnie</span>
                 <span class="tutor-rating">★ 4.8 (19 opinii)</span>
               </div>
 
               <p class="tutor-bio">
-                Programista i student informatyki. Pomagam z podstawami
-                programowania, tworzeniem stron WWW (HTML/CSS/JS) oraz maturą z
-                informatyki.
+                Nacisk na dowody, zadania otwarte i szybkie łapanie schematów
+                pod wynik 80%+.
               </p>
 
               <ul class="tutor-details">
                 <li><strong>Doświadczenie:</strong> 4 lata</li>
-                <li><strong>Poziomy:</strong> Liceum, technikum, I rok studiów</li>
+                <li><strong>Poziomy:</strong> Rozszerzona, podstawowa</li>
                 <li><strong>Dostępność:</strong> Pon–Pt, 17:00–21:00</li>
               </ul>
 
@@ -245,41 +205,13 @@
                 <div class="tutor-price">
                   <strong>100 zł</strong><span> / 60 min</span>
                 </div>
-                <a href="index.html#kontakt" class="btn-cta">Umów lekcję</a>
-              </div>
-            </article>
-
-            <!-- Karta 4 -->
-            <article class="tutor-card" data-subject="fizyka">
-              <div class="tutor-card-header">
-                <div class="tutor-avatar" aria-hidden="true">PW</div>
-                <div>
-                  <h2 class="tutor-name">Piotr Wiśniewski</h2>
-                  <p class="tutor-role">Fizyka • Zadania maturalne i kolokwia</p>
-                </div>
-              </div>
-
-              <div class="tutor-meta">
-                <span class="badge">Online</span>
-                <span class="tutor-rating">★ 4.9 (27 opinii)</span>
-              </div>
-
-              <p class="tutor-bio">
-                Inżynier i pasjonat fizyki. Pokazuję, jak rozumieć wzory zamiast
-                uczyć się ich na pamięć — od mechaniki po elektromagnetyzm.
-              </p>
-
-              <ul class="tutor-details">
-                <li><strong>Doświadczenie:</strong> 7 lat</li>
-                <li><strong>Poziomy:</strong> Szkoła średnia, studia techniczne</li>
-                <li><strong>Dostępność:</strong> Śr–Nd, 14:00–20:00</li>
-              </ul>
-
-              <div class="tutor-footer">
-                <div class="tutor-price">
-                  <strong>95 zł</strong><span> / 60 min</span>
-                </div>
-                <a href="index.html#kontakt" class="btn-cta">Umów lekcję</a>
+                <button
+                  type="button"
+                  class="btn-cta open-booking"
+                  data-tutor="Konrad Zieliński"
+                >
+                  Umów lekcję
+                </button>
               </div>
             </article>
           </div>
