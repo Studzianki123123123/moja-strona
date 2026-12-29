@@ -28,6 +28,27 @@ mobileNav.querySelectorAll("a").forEach((link) => {
 
 // Zamknięcie klawiszem Escape
 document.addEventListener("keydown", (event) => {
+  // Filtrowanie korepetytorów po przedmiocie
+const filterButtons = document.querySelectorAll(".filter-btn");
+const tutorCards = document.querySelectorAll(".tutor-card");
+
+if (filterButtons.length > 0 && tutorCards.length > 0) {
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selected = btn.dataset.filter;
+
+      filterButtons.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+
+      tutorCards.forEach((card) => {
+        const match =
+          selected === "wszystkie" || card.dataset.subject === selected;
+        card.classList.toggle("is-hidden", !match);
+      });
+    });
+  });
+}
+
   if (event.key === "Escape") {
     setMenuOpen(false);
   }
