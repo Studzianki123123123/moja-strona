@@ -261,6 +261,89 @@
         </div>
       </div>
     </footer>
+<div
+  class="modal-backdrop"
+  id="booking-modal"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="booking-title"
+>
+  <div class="modal-box">
+    <button
+      type="button"
+      class="modal-close"
+      id="close-booking"
+      aria-label="Zamknij okno zapisów"
+    >
+      &times;
+    </button>
+
+    <span class="eyebrow">Zapisy online</span>
+    <h2 class="modal-title" id="booking-title">Umów lekcję z matematyki</h2>
+    <p class="modal-subtitle" id="booking-tutor-info">
+      Zgłoszenie trafi bezpośrednio na Gmail wybranego korepetytora.
+    </p>
+
+    <form class="contact-form" id="contact-form">
+      <label>
+        Korepetytor *
+        <select name="tutor" id="tutor-select" required>
+          <option value="">-- Wybierz korepetytora --</option>
+          <option
+            value="Anna Kowalska"
+            data-email="anna.kowalska.matma@gmail.com"
+          >
+            Anna Kowalska (90 zł / 60 min)
+          </option>
+          <option
+            value="Konrad Zieliński"
+            data-email="konrad.zielinski.matma@gmail.com"
+          >
+            Konrad Zieliński (100 zł / 60 min)
+          </option>
+        </select>
+      </label>
+
+      <label>
+        Poziom *
+        <select name="level" id="level-select" required>
+          <option value="">-- Wybierz poziom --</option>
+          <option value="Matematyka podstawowa">Matematyka podstawowa</option>
+          <option value="Matematyka rozszerzona">Matematyka rozszerzona</option>
+        </select>
+      </label>
+
+      <div class="form-row">
+        <label>
+          Imię (ucznia lub rodzica) *
+          <input type="text" name="name" required placeholder="np. Katarzyna" />
+        </label>
+        <label>
+          Twój e-mail lub telefon *
+          <input
+            type="text"
+            name="contact"
+            required
+            placeholder="np. katarzyna@example.com"
+          />
+        </label>
+      </div>
+
+      <label>
+        Cel i dostępność
+        <textarea
+          name="message"
+          rows="3"
+          placeholder="np. Matura rozszerzona, wolne wtorki i czwartki po 17:00."
+        ></textarea>
+      </label>
+
+      <button type="submit" class="btn-cta">Wyślij przez Gmail / pocztę</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
 
     <script src="script.js"></script>
   </body>
