@@ -600,3 +600,22 @@ section {
   border-top: 1px solid var(--border);
   font-size: 0.75rem;
 }
+.hero-content {
+  max-width: 560px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tutor-card .btn-secondary {
+  width: fit-content;
+  margin-top: 12px;
+}
+
+img.tutor-avatar {
+  object-fit: cover;
+  object-position: center top;
+}
