@@ -4,52 +4,48 @@ const iconHamburger = document.getElementById("icon-hamburger");
 const iconClose = document.getElementById("icon-close");
 const yearSpan = document.getElementById("current-year");
 
-if (yearSpan) {
-  yearSpan.textContent = new Date().getFullYear();
-}
+if (yearSpan) yearSpan.textContent = String(new Date().getFullYear());
 
-function setMenuOpen(isOpen) {
+const setMenuOpen = (isOpen) => {
   if (!toggleBtn || !mobileNav) return;
   toggleBtn.setAttribute("aria-expanded", String(isOpen));
   toggleBtn.setAttribute("aria-label", isOpen ? "Zamknij menu" : "Otwórz menu");
   mobileNav.classList.toggle("is-open", isOpen);
   if (iconHamburger) iconHamburger.style.display = isOpen ? "none" : "block";
   if (iconClose) iconClose.style.display = isOpen ? "block" : "none";
-}
+};
 
-if (toggleBtn) {
-  toggleBtn.addEventListener("click", () => {
-    const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
-    setMenuOpen(!isOpen);
-  });
-}
+toggleBtn?.addEventListener("click", () => {
+  setMenuOpen(toggleBtn.getAttribute("aria-expanded") !== "true");
+});
 
-if (mobileNav) {
-  mobileNav.querySelectorAll("a, button").forEach((el) => {
-    el.addEventListener("click", () => setMenuOpen(false));
-  });
-}
+mobileNav?.querySelectorAll("a, button").forEach((el) => {
+  el.addEventListener("click", () => setMenuOpen(false));
+});
 
-// Formularz ogólny na stronie głównej (jeśli występuje)
+const openMailto = (email, subject, lines) => {
+  const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+  window.location.href = `mailto:${encodeURIComponent(email)}?${query}`;
+};
+
+// Formularz ogólny na stronie głównej
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
 if (contactForm && formStatus) {
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
-
     const data = new FormData(contactForm);
     const name = String(data.get("name") || "").trim();
     const contact = String(data.get("contact") || "").trim();
     const message = String(data.get("message") || "").trim();
 
-    const subject = encodeURIComponent(`Pytanie ogólne – JasnyWynik (${name})`);
-    const body = encodeURIComponent(
-      [`Imię: ${name}`, `Kontakt: ${contact}`, `Wiadomość: ${message}`].join("\n")
-    );
-
     formStatus.textContent = "Otwieram program pocztowy...";
-    window.location.href = `mailto:kontakt@example.com?subject=${subject}&body=${body}`;
+    openMailto("kontakt@example.com", `Pytanie ogólne – JasnyWynik (${name})`, [
+      `Imię: ${name}`,
+      `Kontakt: ${contact}`,
+      `Wiadomość: ${message}`,
+    ]);
   });
 }
 
@@ -93,68 +89,55 @@ const tutorProfileName = document.getElementById("tutor-name");
 const tutorBookingForm = document.getElementById("tutor-booking-form");
 
 if (tutorProfileName && tutorBookingForm) {
-  const params = new URLSearchParams(window.location.search);
-  const tutorId = params.get("id") || "anna-kowalska";
+  const tutorId = new URLSearchParams(window.location.search).get("id") || "anna-kowalska";
   const tutor = TUTORS[tutorId] || TUTORS["anna-kowalska"];
 
   document.title = `${tutor.name} – JasnyWynik`;
-  const avatarEl = document.getElementById("tutor-avatar");
-  if (avatarEl) avatarEl.textContent = tutor.initials;
-  const modeEl = document.getElementById("tutor-mode");
-  if (modeEl) modeEl.textContent = tutor.mode;
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
+
+  setText("tutor-avatar", tutor.initials);
+  setText("tutor-mode", tutor.mode);
   tutorProfileName.textContent = tutor.name;
-  const roleEl = document.getElementById("tutor-role");
-  if (roleEl) roleEl.textContent = tutor.role;
-  const bioEl = document.getElementById("tutor-bio");
-  if (bioEl) bioEl.textContent = tutor.bio;
-  const priceEl = document.getElementById("tutor-price");
-  if (priceEl) priceEl.textContent = tutor.price;
-  const levelsEl = document.getElementById("tutor-levels");
-  if (levelsEl) levelsEl.textContent = tutor.levels;
-  const recipientNoteEl = document.getElementById("tutor-recipient-note");
-  if (recipientNoteEl) {
-    recipientNoteEl.textContent = `Zgłoszenie trafi bezpośrednio na adres: ${tutor.email}`;
-  }
+  setText("tutor-role", tutor.role);
+  setText("tutor-bio", tutor.bio);
+  setText("tutor-price", tutor.price);
+  setText("tutor-levels", tutor.levels);
+  setText("tutor-recipient-note", `Zgłoszenie trafi bezpośrednio na adres: ${tutor.email}`);
 
   const levelSelect = document.getElementById("tutor-level-select");
-  if (levelSelect) {
-    levelSelect.value = tutor.defaultLevel;
-  }
+  if (levelSelect) levelSelect.value = tutor.defaultLevel;
 
   const highlightsEl = document.getElementById("tutor-highlights");
   if (highlightsEl) {
-    highlightsEl.innerHTML = tutor.highlights
-      .map((item) => `<li>${item}</li>`)
-      .join("");
+    highlightsEl.replaceChildren(
+      ...tutor.highlights.map((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        return li;
+      })
+    );
   }
 
   const statusEl = document.getElementById("tutor-form-status");
   tutorBookingForm.addEventListener("submit", (event) => {
     event.preventDefault();
-
     const data = new FormData(tutorBookingForm);
     const name = String(data.get("name") || "").trim();
     const contact = String(data.get("contact") || "").trim();
     const level = String(data.get("level") || "").trim();
     const message = String(data.get("message") || "").trim();
 
-    const subject = encodeURIComponent(
-      `Korepetycje online (${level}) – ${tutor.name}`
-    );
-    const body = encodeURIComponent(
-      [
-        `Korepetytor: ${tutor.name}`,
-        `Tryb: Online`,
-        `Poziom: ${level}`,
-        `Imię: ${name}`,
-        `Kontakt: ${contact}`,
-        `Wiadomość: ${message}`,
-      ].join("\n")
-    );
-
-    if (statusEl) {
-      statusEl.textContent = `Otwieram pocztę do ${tutor.name} (${tutor.email})...`;
-    }
-    window.location.href = `mailto:${encodeURIComponent(tutor.email)}?subject=${subject}&body=${body}`;
+    if (statusEl) statusEl.textContent = `Otwieram pocztę do ${tutor.name} (${tutor.email})...`;
+    openMailto(tutor.email, `Korepetycje online (${level}) – ${tutor.name}`, [
+      `Korepetytor: ${tutor.name}`,
+      "Tryb: Online",
+      `Poziom: ${level}`,
+      `Imię: ${name}`,
+      `Kontakt: ${contact}`,
+      `Wiadomość: ${message}`,
+    ]);
   });
 }
