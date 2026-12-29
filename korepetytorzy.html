@@ -1,352 +1,699 @@
 <!doctype html>
+
 <html lang="pl">
+
   <head>
+
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Korepetytorzy – JasnyWynik</title>
+
     <meta
+
       name="description"
+
       content="Poznaj naszych korepetytorów online z matematyki podstawowej i rozszerzonej."
+
     />
+
+ 
 
     <!-- Google Fonts: Poppins -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
+
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&subset=latin-ext&display=swap"
+
       rel="stylesheet"
+
     />
 
+ 
+
     <link rel="stylesheet" href="style.css" />
+
   </head>
 
+ 
+
   <body>
+
     <header class="site-header">
+
       <div class="container">
+
         <div class="header-inner">
+
           <a href="index.html" class="logo">JasnyWynik</a>
 
+ 
+
           <!-- Nawigacja desktop -->
+
           <nav class="desktop-nav" aria-label="Nawigacja główna">
+
             <ul class="nav-list">
+
+              <li><a href="index.html#o-nas" class="nav-link">O nas</a></li>
+
               <li>
+
                 <a href="korepetytorzy.html" class="nav-link" aria-current="page"
+
                   >Korepetytorzy</a
+
                 >
+
               </li>
-              <li><a href="index.html#oferta" class="nav-link">Oferta</a></li>
+
               <li><a href="index.html#cennik" class="nav-link">Cennik</a></li>
-              <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+
+              <li><a href="index.html#kontakt" class="nav-link">Kontakt</a></li>
+
             </ul>
-            <a href="#tutors-grid" class="btn-cta">Wybierz korepetytora</a>
+
+            <a href="index.html#kontakt" class="btn-cta">Skontaktuj się</a>
+
           </nav>
 
+ 
+
           <!-- Przycisk hamburgera (mobile) -->
+
           <button
+
             type="button"
+
             class="mobile-toggle"
+
             id="mobile-menu-toggle"
+
             aria-expanded="false"
+
             aria-controls="mobile-navigation"
+
             aria-label="Otwórz menu"
+
           >
+
             <svg
+
               id="icon-hamburger"
+
               width="20"
+
               height="20"
+
               viewBox="0 0 24 24"
+
               fill="none"
+
               stroke="currentColor"
+
               stroke-width="2"
+
               stroke-linecap="round"
+
               stroke-linejoin="round"
+
               aria-hidden="true"
+
             >
+
               <line x1="3" y1="6" x2="21" y2="6" />
+
               <line x1="3" y1="12" x2="21" y2="12" />
+
               <line x1="3" y1="18" x2="21" y2="18" />
+
             </svg>
+
             <svg
+
               id="icon-close"
+
               width="20"
+
               height="20"
+
               viewBox="0 0 24 24"
+
               fill="none"
+
               stroke="currentColor"
+
               stroke-width="2"
+
               stroke-linecap="round"
+
               stroke-linejoin="round"
+
               aria-hidden="true"
+
               style="display: none"
+
             >
+
               <line x1="18" y1="6" x2="6" y2="18" />
+
               <line x1="6" y1="6" x2="18" y2="18" />
+
             </svg>
+
           </button>
+
         </div>
+
       </div>
+
+ 
 
       <!-- Nawigacja mobilna -->
+
       <nav
+
         id="mobile-navigation"
+
         class="mobile-nav"
+
         aria-label="Nawigacja mobilna"
+
       >
+
         <ul>
+
+          <li><a href="index.html#o-nas" class="nav-link">O nas</a></li>
+
           <li>
+
             <a href="korepetytorzy.html" class="nav-link" aria-current="page"
+
               >Korepetytorzy</a
+
             >
+
           </li>
-          <li><a href="index.html#oferta" class="nav-link">Oferta</a></li>
+
           <li><a href="index.html#cennik" class="nav-link">Cennik</a></li>
-          <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
-          <li><a href="#tutors-grid" class="btn-cta">Wybierz korepetytora</a></li>
+
+          <li><a href="index.html#kontakt" class="nav-link">Kontakt</a></li>
+
+          <li><a href="index.html#kontakt" class="btn-cta">Skontaktuj się</a></li>
+
         </ul>
+
       </nav>
+
     </header>
 
+ 
+
     <main>
+
       <!-- Nagłówek podstrony -->
+
       <section class="page-hero">
+
         <div class="container">
+
           <span class="eyebrow">Zespół • Tylko online</span>
+
           <h1 class="page-title">Nasi korepetytorzy</h1>
+
           <p class="page-subtitle">
+
             Korepetycje online z matematyki. Wybierz poziom, który Cię interesuje.
+
           </p>
 
+ 
+
           <!-- Filtry -->
+
           <div class="filter-bar" role="region" aria-label="Filtrowanie korepetytorów">
+
             <button type="button" class="filter-btn is-active" data-filter="wszystkie">
+
               Wszystkie poziomy
+
             </button>
+
             <button type="button" class="filter-btn" data-filter="podstawowa">
+
               Matematyka podstawowa
+
             </button>
+
             <button type="button" class="filter-btn" data-filter="rozszerzona">
+
               Matematyka rozszerzona
+
             </button>
+
           </div>
+
         </div>
+
       </section>
+
+ 
 
       <!-- Lista korepetytorów -->
+
       <section class="tutors-section">
+
         <div class="container">
+
           <div class="tutors-grid" id="tutors-grid">
+
             <!-- Karta 1 -->
+
             <article class="tutor-card" data-subject="podstawowa rozszerzona">
+
               <div class="tutor-card-header">
+
                 <div class="tutor-avatar" aria-hidden="true">AK</div>
+
                 <div>
+
                   <h2 class="tutor-name">Anna Kowalska</h2>
+
                   <p class="tutor-role">Matematyka podstawowa i rozszerzona</p>
+
                 </div>
+
               </div>
+
+ 
 
               <div class="tutor-meta">
+
                 <span class="badge">Online</span>
+
                 <span class="tutor-rating">★ 4.9 (42 opinie)</span>
+
               </div>
+
+ 
 
               <p class="tutor-bio">
+
                 Spokojne tłumaczenie od podstaw, arkusze maturalne i porządkowanie
+
                 najczęstszych pułapek.
+
               </p>
 
+ 
+
               <ul class="tutor-details">
+
                 <li><strong>Doświadczenie:</strong> 6 lat</li>
+
                 <li><strong>Poziomy:</strong> Podstawowa, rozszerzona</li>
+
                 <li><strong>Dostępność:</strong> Pon–Czw, 15:00–20:00</li>
+
               </ul>
 
+ 
+
               <div class="tutor-footer">
+
                 <div class="tutor-price">
+
                   <strong>90 zł</strong><span> / 60 min</span>
+
                 </div>
+
                 <button
+
                   type="button"
+
                   class="btn-cta open-booking"
+
                   data-tutor="Anna Kowalska"
-                  data-email="anna.kowalska.matma@gmail.com"
+
                 >
+
                   Umów lekcję
+
                 </button>
+
               </div>
+
             </article>
+
+ 
 
             <!-- Karta 2 -->
+
             <article class="tutor-card" data-subject="rozszerzona podstawowa">
+
               <div class="tutor-card-header">
+
                 <div class="tutor-avatar" aria-hidden="true">KZ</div>
+
                 <div>
+
                   <h2 class="tutor-name">Konrad Zieliński</h2>
+
                   <p class="tutor-role">Matematyka rozszerzona i podstawowa</p>
+
                 </div>
+
               </div>
+
+ 
 
               <div class="tutor-meta">
+
                 <span class="badge">Online</span>
+
                 <span class="tutor-rating">★ 4.8 (19 opinii)</span>
+
               </div>
+
+ 
 
               <p class="tutor-bio">
+
                 Nacisk na dowody, zadania otwarte i szybkie łapanie schematów
+
                 pod wynik 80%+.
+
               </p>
+
+ 
 
               <ul class="tutor-details">
+
                 <li><strong>Doświadczenie:</strong> 4 lata</li>
+
                 <li><strong>Poziomy:</strong> Rozszerzona, podstawowa</li>
+
                 <li><strong>Dostępność:</strong> Pon–Pt, 17:00–21:00</li>
+
               </ul>
 
+ 
+
               <div class="tutor-footer">
+
                 <div class="tutor-price">
+
                   <strong>100 zł</strong><span> / 60 min</span>
+
                 </div>
+
                 <button
+
                   type="button"
+
                   class="btn-cta open-booking"
+
                   data-tutor="Konrad Zieliński"
-                  data-email="konrad.zielinski.matma@gmail.com"
+
                 >
+
                   Umów lekcję
+
                 </button>
+
               </div>
+
             </article>
+
           </div>
+
         </div>
+
       </section>
+
     </main>
 
-    <!-- Okno zapisów -->
-    <div
-      class="modal-backdrop"
-      id="booking-modal"
-      hidden
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="booking-title"
-    >
-      <div class="modal-box">
-        <button
-          type="button"
-          class="modal-close"
-          id="close-booking"
-          aria-label="Zamknij okno zapisów"
-        >
-          &times;
-        </button>
-
-        <span class="eyebrow">Zapisy online</span>
-        <h2 class="modal-title" id="booking-title">Umów lekcję z matematyki</h2>
-        <p class="modal-subtitle" id="booking-tutor-info">
-          Zgłoszenie trafi bezpośrednio na Gmail wybranego korepetytora.
-        </p>
-
-        <form class="contact-form" id="contact-form">
-          <label>
-            Korepetytor *
-            <select name="tutor" id="tutor-select" required>
-              <option value="">-- Wybierz korepetytora --</option>
-              <option
-                value="Anna Kowalska"
-                data-email="anna.kowalska.matma@gmail.com"
-              >
-                Anna Kowalska (90 zł / 60 min)
-              </option>
-              <option
-                value="Konrad Zieliński"
-                data-email="konrad.zielinski.matma@gmail.com"
-              >
-                Konrad Zieliński (100 zł / 60 min)
-              </option>
-            </select>
-          </label>
-
-          <label>
-            Poziom *
-            <select name="level" id="level-select" required>
-              <option value="">-- Wybierz poziom --</option>
-              <option value="Matematyka podstawowa">Matematyka podstawowa</option>
-              <option value="Matematyka rozszerzona">Matematyka rozszerzona</option>
-            </select>
-          </label>
-
-          <div class="form-row">
-            <label>
-              Imię (ucznia lub rodzica) *
-              <input type="text" name="name" required placeholder="np. Katarzyna" />
-            </label>
-            <label>
-              Twój e-mail lub telefon *
-              <input
-                type="text"
-                name="contact"
-                required
-                placeholder="np. katarzyna@example.com"
-              />
-            </label>
-          </div>
-
-          <label>
-            Cel i dostępność
-            <textarea
-              name="message"
-              rows="3"
-              placeholder="np. Matura rozszerzona, wolne wtorki i czwartki po 17:00."
-            ></textarea>
-          </label>
-
-          <button type="submit" class="btn-cta">Wyślij przez Gmail / pocztę</button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
+ 
 
     <footer class="site-footer">
+
       <div class="container">
+
         <div class="footer-grid">
+
           <div>
+
             <a href="index.html" class="logo">JasnyWynik</a>
+
             <p class="footer-desc">
-              Korepetycje online z matematyki podstawowej i rozszerzonej.
+
+              Placeholder opisu marki do uzupełnienia w kolejnym kroku projektu.
+
             </p>
+
           </div>
 
+ 
+
           <div>
+
             <h2 class="footer-heading">Nawigacja</h2>
+
             <ul class="footer-links">
-              <li><a href="korepetytorzy.html" class="nav-link">Korepetytorzy</a></li>
-              <li><a href="index.html#oferta" class="nav-link">Oferta</a></li>
+
+              <li><a href="index.html#o-nas" class="nav-link">O nas</a></li>
+
+              <li>
+
+                <a href="korepetytorzy.html" class="nav-link">Korepetytorzy</a>
+
+              </li>
+
               <li><a href="index.html#cennik" class="nav-link">Cennik</a></li>
-              <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+
+              <li><a href="index.html#kontakt" class="nav-link">Kontakt</a></li>
+
             </ul>
+
           </div>
 
+ 
+
           <div>
+
             <h2 class="footer-heading">Kontakt i dane firmy</h2>
+
             <address class="footer-address">
+
               <p>JasnyWynik Sp. z o.o.</p>
+
               <p>ul. Przykładowa 1, 00-001 Warszawa</p>
+
               <p class="email-line">
+
                 <a href="mailto:kontakt@example.com" class="nav-link">
+
                   kontakt@example.com
+
                 </a>
+
               </p>
+
             </address>
+
           </div>
+
         </div>
+
+ 
 
         <div class="footer-bottom">
+
           &copy; <span id="current-year">2026</span> JasnyWynik. Wszelkie prawa
+
           zastrzeżone.
+
         </div>
+
       </div>
+
     </footer>
 
+<div
+
+  class="modal-backdrop"
+
+  id="booking-modal"
+
+  hidden
+
+  role="dialog"
+
+  aria-modal="true"
+
+  aria-labelledby="booking-title"
+
+>
+
+  <div class="modal-box">
+
+    <button
+
+      type="button"
+
+      class="modal-close"
+
+      id="close-booking"
+
+      aria-label="Zamknij okno zapisów"
+
+    >
+
+      &times;
+
+    </button>
+
+ 
+
+    <span class="eyebrow">Zapisy online</span>
+
+    <h2 class="modal-title" id="booking-title">Umów lekcję z matematyki</h2>
+
+    <p class="modal-subtitle" id="booking-tutor-info">
+
+      Zgłoszenie trafi bezpośrednio na Gmail wybranego korepetytora.
+
+    </p>
+
+ 
+
+    <form class="contact-form" id="contact-form">
+
+      <label>
+
+        Korepetytor *
+
+        <select name="tutor" id="tutor-select" required>
+
+          <option value="">-- Wybierz korepetytora --</option>
+
+          <option
+
+            value="Anna Kowalska"
+
+            data-email="anna.kowalska.matma@gmail.com"
+
+          >
+
+            Anna Kowalska (90 zł / 60 min)
+
+          </option>
+
+          <option
+
+            value="Konrad Zieliński"
+
+            data-email="konrad.zielinski.matma@gmail.com"
+
+          >
+
+            Konrad Zieliński (100 zł / 60 min)
+
+          </option>
+
+        </select>
+
+      </label>
+
+ 
+
+      <label>
+
+        Poziom *
+
+        <select name="level" id="level-select" required>
+
+          <option value="">-- Wybierz poziom --</option>
+
+          <option value="Matematyka podstawowa">Matematyka podstawowa</option>
+
+          <option value="Matematyka rozszerzona">Matematyka rozszerzona</option>
+
+        </select>
+
+      </label>
+
+ 
+
+      <div class="form-row">
+
+        <label>
+
+          Imię (ucznia lub rodzica) *
+
+          <input type="text" name="name" required placeholder="np. Katarzyna" />
+
+        </label>
+
+        <label>
+
+          Twój e-mail lub telefon *
+
+          <input
+
+            type="text"
+
+            name="contact"
+
+            required
+
+            placeholder="np. katarzyna@example.com"
+
+          />
+
+        </label>
+
+      </div>
+
+ 
+
+      <label>
+
+        Cel i dostępność
+
+        <textarea
+
+          name="message"
+
+          rows="3"
+
+          placeholder="np. Matura rozszerzona, wolne wtorki i czwartki po 17:00."
+
+        ></textarea>
+
+      </label>
+
+ 
+
+      <button type="submit" class="btn-cta">Wyślij przez Gmail / pocztę</button>
+
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+    </form>
+
+  </div>
+
+</div>
+
+ 
+
     <script src="script.js"></script>
+
   </body>
+
 </html>
