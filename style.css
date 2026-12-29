@@ -282,3 +282,212 @@ section {
   font-size: 0.75rem;
   color: var(--fg-muted);
 }
+/* Aktywny link w nawigacji */
+.nav-link[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Podstrona: Korepetytorzy */
+.page-hero {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding-block: 3.5rem 2.5rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.page-subtitle {
+  margin: 0.75rem 0 0;
+  max-width: 42rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+
+/* Filtry */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--fg-muted);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.filter-btn.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Siatka kart korepetytorów */
+.tutors-section {
+  padding-block: 3rem 4.5rem;
+}
+
+.tutors-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .tutors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.tutor-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tutor-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(76, 29, 149, 0.08);
+}
+
+.tutor-card.is-hidden {
+  display: none;
+}
+
+.tutor-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tutor-avatar {
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.tutor-name {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.tutor-role {
+  margin: 0.15rem 0 0;
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+}
+
+.tutor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+
+.tutor-rating {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.tutor-bio {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+
+.tutor-details {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background-color: var(--surface);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  color: var(--fg-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tutor-details strong {
+  color: var(--fg);
+}
+
+.tutor-footer {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tutor-price strong {
+  font-size: 1.25rem;
+  color: var(--fg);
+}
+
+.tutor-price span {
+  font-size: 0.8125rem;
+  color: var(--fg-muted);
+}
