@@ -86,7 +86,105 @@ if (bookingModal) {
     if (event.target === bookingModal) {
       closeBookingModal();
     }
+    
   });
 }
 
 document.addEventListener("keydown", (event
+// Podstrona profilu korepetytora (korepetytor.html?id=...)
+const TUTORS = {
+  "anna-kowalska": {
+    initials: "AK",
+    name: "Anna Kowalska",
+    role: "Matematyka podstawowa i rozszerzona • ★ 4.9",
+    mode: "Wyłącznie online",
+    price: "90 zł / 60 min",
+    levels: "Poziomy: podstawowy i rozszerzony • Online",
+    bio: "Spokojne tłumaczenie krok po kroku, praca na arkuszach CKE i domknięcie zaległości przed maturą.",
+    email: "anna.kowalska@example.com",
+    defaultLevel: "Matematyka podstawowa",
+    highlights: [
+      "Wspólna tablica online i podsumowanie po lekcji",
+      "Diagnoza braków na pierwszych zajęciach",
+      "Bezpłatna zmiana terminu do 24 h przed lekcją",
+    ],
+  },
+  "konrad-zielinski": {
+    initials: "KZ",
+    name: "Konrad Zieliński",
+    role: "Matematyka rozszerzona i podstawowa • ★ 4.8",
+    mode: "Wyłącznie online",
+    price: "110 zł / 60 min",
+    levels: "Poziomy: rozszerzony i podstawowy • Online",
+    bio: "Skupiam się na zadaniach otwartych, dowodzeniu, parametrach i budowaniu pewności na egzaminie.",
+    email: "konrad.zielinski@example.com",
+    defaultLevel: "Matematyka rozszerzona",
+    highlights: [
+      "Zaawansowane arkusze i zadania maturalne",
+      "Krótkie konsultacje zapisu i metod rozwiązań",
+      "Bezpłatna zmiana terminu do 24 h przed lekcją",
+    ],
+  },
+};
+
+const tutorProfileName = document.getElementById("tutor-name");
+const tutorBookingForm = document.getElementById("tutor-booking-form");
+
+if (tutorProfileName && tutorBookingForm) {
+  const params = new URLSearchParams(window.location.search);
+  const tutorId = params.get("id") || "anna-kowalska";
+  const tutor = TUTORS[tutorId] || TUTORS["anna-kowalska"];
+
+  document.title = `${tutor.name} – JasnyWynik`;
+  document.getElementById("tutor-avatar").textContent = tutor.initials;
+  document.getElementById("tutor-mode").textContent = tutor.mode;
+  tutorProfileName.textContent = tutor.name;
+  document.getElementById("tutor-role").textContent = tutor.role;
+  document.getElementById("tutor-bio").textContent = tutor.bio;
+  document.getElementById("tutor-price").textContent = tutor.price;
+  document.getElementById("tutor-levels").textContent = tutor.levels;
+  document.getElementById("tutor-recipient-note").textContent =
+    `Zgłoszenie trafi bezpośrednio na adres: ${tutor.email}`;
+
+  const levelSelect = document.getElementById("tutor-level-select");
+  if (levelSelect) {
+    levelSelect.value = tutor.defaultLevel;
+  }
+
+  const highlightsEl = document.getElementById("tutor-highlights");
+  if (highlightsEl) {
+    highlightsEl.innerHTML = tutor.highlights
+      .map((item) => `<li>${item}</li>`)
+      .join("");
+  }
+
+  const statusEl = document.getElementById("tutor-form-status");
+  tutorBookingForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const data = new FormData(tutorBookingForm);
+    const name = String(data.get("name") || "").trim();
+    const contact = String(data.get("contact") || "").trim();
+    const level = String(data.get("level") || "").trim();
+    const message = String(data.get("message") || "").trim();
+
+    const subject = encodeURIComponent(
+      `Korepetycje online (${level}) – ${tutor.name}`
+    );
+    const body = encodeURIComponent(
+      [
+        `Korepetytor: ${tutor.name}`,
+        `Tryb: Online`,
+        `Poziom: ${level}`,
+        `Imię: ${name}`,
+        `Kontakt: ${contact}`,
+        `Wiadomość: ${message}`,
+      ].join("\n")
+    );
+
+    if (statusEl) {
+      statusEl.textContent = `Otwieram pocztę do ${tutor.name} (${tutor.email})...`;
+    }
+    window.location.href = `mailto:${encodeURIComponent(tutor.email)}?subject=${subject}&body=${body}`;
+  });
+}
