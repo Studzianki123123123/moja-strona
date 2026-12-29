@@ -283,13 +283,10 @@ section {
   color: var(--fg-muted);
 }
 
-.hero-visual {
+.h.hero-visual {
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background-color: var(--surface);
 }
 
 .hero-img {
@@ -298,6 +295,7 @@ section {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  mix-blend-mode: multiply;
 }
 
 /* Korepetytorzy & karty */
