@@ -240,3 +240,35 @@ section {
   align-items: flex-end;
   justify-content: space-between;
   gap:
+#korepetytorzy .tutors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+#korepetytorzy .tutor-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#korepetytorzy .tutor-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+#korepetytorzy img.tutor-avatar {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+#korepetytorzy .btn-secondary {
+  width: fit-content;
+}
