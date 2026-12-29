@@ -239,26 +239,4 @@ section {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
-}
-
-.section-title {
-  margin: 0.35rem 0 0;
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  font-weight: 700;
-  color: var(--fg);
-}
-
-.section-subtitle {
-  margin: 0.75rem 0 0;
-  max-width: 42rem;
-  color: var(--fg-muted);
-  line-height: 1.6;
-}
-
-/* Hero */
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  
+  gap:
