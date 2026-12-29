@@ -215,6 +215,26 @@ section {
   scroll-margin-top: 4rem;
   padding-block: 4rem;
 }
+/* Main & sekcje */
+main {
+  flex: 1;
+}
+
+section {
+  scroll-margin-top: 4rem;
+  padding-block: 4rem;
+}
+
+/* Hero */
+.hero {
+  padding-block: 3rem;
+}
+/* ... reszta klas .hero-grid, .hero-content, .btn-secondary, .hero-visual ... */
+
+/* Footer */
+.site-footer {
+  ...
+}
 
 /* Footer */
 .site-footer {
