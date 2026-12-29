@@ -1,4 +1,4 @@
-:root {
+style :root {
   --bg: #ffffff;
   --surface: #f7f4fb;
   --fg: #1b0d2b;
@@ -142,51 +142,4 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background-color: var(--bg);
-  color: var(--fg);
-  padding: 0.625rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.15s ease;
-}
-
-.btn-secondary:hover {
-  background-color: var(--surface);
-}
-
-/* Mobile menu */
-.mobile-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--fg);
-  cursor: pointer;
-}
-
-.mobile-nav {
-  display: none;
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 4rem;
-  z-index: 50;
-  border-bottom: 1px solid var(--border);
-  background-color: var(--bg);
-  padding: 1rem 1rem 1.5rem;
-}
-
-.mobile-nav.is-open {
-  display: block;
-}
-
-.mobile-nav ul {
-  list-style: none;
-  margin: 
+  border-radius:
