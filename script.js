@@ -30,67 +30,29 @@ if (mobileNav) {
   });
 }
 
-// Okno (modal) zapisów
-const bookingModal = document.getElementById("booking-modal");
-const closeBookingBtn = document.getElementById("close-booking");
-const tutorSelect = document.getElementById("tutor-select");
-const tutorInfo = document.getElementById("booking-tutor-info");
+// Formularz ogólny na stronie głównej (jeśli występuje)
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
-function syncTutorInfo() {
-  if (!tutorInfo || !tutorSelect) return;
-  const email = tutorSelect.selectedOptions?.[0]?.dataset.email || "";
-  tutorInfo.textContent = email
-    ? `Zgłoszenie trafi na: ${email}`
-    : "Zgłoszenie trafi bezpośrednio na Gmail wybranego korepetytora.";
-}
+if (contactForm && formStatus) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-function openBookingModal(tutorName = "", tutorEmail = "") {
-  if (!bookingModal) return;
-  if (tutorSelect) {
-    tutorSelect.value = tutorName;
-  }
-  if (tutorInfo) {
-    tutorInfo.textContent = tutorEmail
-      ? `Zgłoszenie trafi na: ${tutorEmail}`
-      : "Zgłoszenie trafi bezpośrednio na Gmail wybranego korepetytora.";
-  }
-  if (formStatus) formStatus.textContent = "";
-  bookingModal.hidden = false;
-  document.body.style.overflow = "hidden";
-}
+    const data = new FormData(contactForm);
+    const name = String(data.get("name") || "").trim();
+    const contact = String(data.get("contact") || "").trim();
+    const message = String(data.get("message") || "").trim();
 
-function closeBookingModal() {
-  if (!bookingModal) return;
-  bookingModal.hidden = true;
-  document.body.style.overflow = "";
-}
+    const subject = encodeURIComponent(`Pytanie ogólne – JasnyWynik (${name})`);
+    const body = encodeURIComponent(
+      [`Imię: ${name}`, `Kontakt: ${contact}`, `Wiadomość: ${message}`].join("\n")
+    );
 
-document.querySelectorAll(".open-booking").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    openBookingModal(btn.dataset.tutor || "", btn.dataset.email || "");
-  });
-});
-
-if (tutorSelect) {
-  tutorSelect.addEventListener("change", syncTutorInfo);
-}
-
-if (closeBookingBtn) {
-  closeBookingBtn.addEventListener("click", closeBookingModal);
-}
-
-if (bookingModal) {
-  bookingModal.addEventListener("click", (event) => {
-    if (event.target === bookingModal) {
-      closeBookingModal();
-    }
-    
+    formStatus.textContent = "Otwieram program pocztowy...";
+    window.location.href = `mailto:kontakt@example.com?subject=${subject}&body=${body}`;
   });
 }
 
-document.addEventListener("keydown", (event
 // Podstrona profilu korepetytora (korepetytor.html?id=...)
 const TUTORS = {
   "anna-kowalska": {
@@ -136,15 +98,23 @@ if (tutorProfileName && tutorBookingForm) {
   const tutor = TUTORS[tutorId] || TUTORS["anna-kowalska"];
 
   document.title = `${tutor.name} – JasnyWynik`;
-  document.getElementById("tutor-avatar").textContent = tutor.initials;
-  document.getElementById("tutor-mode").textContent = tutor.mode;
+  const avatarEl = document.getElementById("tutor-avatar");
+  if (avatarEl) avatarEl.textContent = tutor.initials;
+  const modeEl = document.getElementById("tutor-mode");
+  if (modeEl) modeEl.textContent = tutor.mode;
   tutorProfileName.textContent = tutor.name;
-  document.getElementById("tutor-role").textContent = tutor.role;
-  document.getElementById("tutor-bio").textContent = tutor.bio;
-  document.getElementById("tutor-price").textContent = tutor.price;
-  document.getElementById("tutor-levels").textContent = tutor.levels;
-  document.getElementById("tutor-recipient-note").textContent =
-    `Zgłoszenie trafi bezpośrednio na adres: ${tutor.email}`;
+  const roleEl = document.getElementById("tutor-role");
+  if (roleEl) roleEl.textContent = tutor.role;
+  const bioEl = document.getElementById("tutor-bio");
+  if (bioEl) bioEl.textContent = tutor.bio;
+  const priceEl = document.getElementById("tutor-price");
+  if (priceEl) priceEl.textContent = tutor.price;
+  const levelsEl = document.getElementById("tutor-levels");
+  if (levelsEl) levelsEl.textContent = tutor.levels;
+  const recipientNoteEl = document.getElementById("tutor-recipient-note");
+  if (recipientNoteEl) {
+    recipientNoteEl.textContent = `Zgłoszenie trafi bezpośrednio na adres: ${tutor.email}`;
+  }
 
   const levelSelect = document.getElementById("tutor-level-select");
   if (levelSelect) {
