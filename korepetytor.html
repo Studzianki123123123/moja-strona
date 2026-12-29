@@ -8,83 +8,52 @@
       name="description"
       content="Szczegóły profilu i formularz zapisów na korepetycje online."
     />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
     <header class="site-header">
-      <div class="container">
-        <div class="header-inner">
-          <a href="index.html" class="logo">JasnyWynik</a>
+      <div class="container header-inner">
+        <a href="index.html" class="logo">JasnyWynik</a>
 
-          <nav class="desktop-nav" aria-label="Nawigacja główna">
-            <ul class="nav-list">
-              <li><a href="korepetytorzy.html" class="nav-link">Korepetytorzy</a></li>
-              <li><a href="index.html#oferta" class="nav-link">Oferta</a></li>
-              <li><a href="index.html#cennik" class="nav-link">Cennik</a></li>
-              <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
-              <li><a href="#tutor-booking" class="nav-link">Zapisy</a></li>
-            </ul>
-            <a href="#tutor-booking" class="btn-cta">Umów lekcję</a>
-          </nav>
+        <nav class="desktop-nav" aria-label="Nawigacja główna">
+          <ul class="nav-list">
+            <li><a href="korepetytorzy.html" class="nav-link">Korepetytorzy</a></li>
+            <li><a href="index.html#oferta" class="nav-link">Oferta</a></li>
+            <li><a href="index.html#cennik" class="nav-link">Cennik</a></li>
+            <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+            <li><a href="#tutor-booking" class="nav-link">Zapisy</a></li>
+          </ul>
+          <a href="#tutor-booking" class="btn-cta">Umów lekcję</a>
+        </nav>
 
-          <button
-            type="button"
-            class="mobile-toggle"
-            id="mobile-menu-toggle"
-            aria-expanded="false"
-            aria-controls="mobile-navigation"
-            aria-label="Otwórz menu"
-          >
-            <svg
-              id="icon-hamburger"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-            <svg
-              id="icon-close"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              style="display: none"
-            >
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
-        </div>
+        <button
+          type="button"
+          class="mobile-toggle"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-navigation"
+          aria-label="Otwórz menu"
+        >
+          <svg id="icon-hamburger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg id="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
       </div>
 
-      <nav
-        id="mobile-navigation"
-        class="mobile-nav"
-        aria-label="Nawigacja mobilna"
-      >
+      <nav id="mobile-navigation" class="mobile-nav" aria-label="Nawigacja mobilna">
         <ul>
           <li><a href="korepetytorzy.html" class="nav-link">Korepetytorzy</a></li>
           <li><a href="index.html#oferta" class="nav-link">Oferta</a></li>
@@ -99,7 +68,6 @@
       <section class="page-hero">
         <div class="container">
           <a href="korepetytorzy.html" class="nav-link">← Wróć do listy korepetytorów</a>
-
           <div class="tutor-card-header" style="margin-top: 1.25rem;">
             <div class="tutor-avatar" id="tutor-avatar" aria-hidden="true">AK</div>
             <div>
@@ -108,10 +76,7 @@
               <p class="tutor-role" id="tutor-role">Matematyka podstawowa • ★ 4.9</p>
             </div>
           </div>
-
-          <p class="page-subtitle" id="tutor-bio">
-            Indywidualne zajęcia online dopasowane do poziomu i tempa ucznia.
-          </p>
+          <p class="page-subtitle" id="tutor-bio">Indywidualne zajęcia online dopasowane do poziomu i tempa ucznia.</p>
         </div>
       </section>
 
@@ -123,7 +88,6 @@
               <p class="price-big" id="tutor-price">90 zł / 60 min</p>
               <p id="tutor-levels">Poziomy: podstawowy i rozszerzony • Online</p>
             </article>
-
             <article class="info-card">
               <h3>Jak wyglądają zajęcia</h3>
               <ul class="tutor-details" id="tutor-highlights">
@@ -137,9 +101,7 @@
           <div id="tutor-booking" style="margin-top: 3rem;">
             <span class="eyebrow">Zgłoszenie do prowadzącego</span>
             <h2 class="page-title">Umów lekcję online</h2>
-            <p class="page-subtitle" id="tutor-recipient-note">
-              Zgłoszenie trafi na adres korepetytora.
-            </p>
+            <p class="page-subtitle" id="tutor-recipient-note">Zgłoszenie trafi na adres korepetytora.</p>
 
             <form class="contact-form" id="tutor-booking-form">
               <div class="form-row">
@@ -149,15 +111,9 @@
                 </label>
                 <label>
                   Twój e-mail lub telefon *
-                  <input
-                    type="text"
-                    name="contact"
-                    required
-                    placeholder="np. katarzyna@example.com"
-                  />
+                  <input type="text" name="contact" required placeholder="np. katarzyna@example.com" />
                 </label>
               </div>
-
               <div class="form-row">
                 <label>
                   Poziom matematyki *
@@ -171,23 +127,12 @@
                   <input type="text" value="Online" readonly />
                 </label>
               </div>
-
               <label>
                 Cel i proponowane terminy
-                <textarea
-                  name="message"
-                  rows="4"
-                  placeholder="np. Zaległości z funkcji, pasują mi wtorki i czwartki po 17:00."
-                ></textarea>
+                <textarea name="message" rows="4" placeholder="np. Zaległości z funkcji, pasują mi wtorki i czwartki po 17:00."></textarea>
               </label>
-
               <button type="submit" class="btn-cta">Wyślij zgłoszenie do korepetytora</button>
-              <p
-                class="form-status"
-                id="tutor-form-status"
-                role="status"
-                aria-live="polite"
-              ></p>
+              <p class="form-status" id="tutor-form-status" role="status" aria-live="polite"></p>
             </form>
           </div>
         </div>
@@ -195,38 +140,29 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div>
-            <a href="index.html" class="logo">JasnyWynik</a>
-            <p class="footer-desc">
-              Korepetycje z matematyki online – poziom podstawowy i rozszerzony.
-            </p>
-          </div>
-          <div>
-            <h2 class="footer-heading">Nawigacja</h2>
-            <ul class="footer-links">
-              <li><a href="index.html" class="nav-link">Strona główna</a></li>
-              <li><a href="korepetytorzy.html" class="nav-link">Korepetytorzy</a></li>
-              <li><a href="index.html#cennik" class="nav-link">Cennik</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2 class="footer-heading">Kontakt i dane firmy</h2>
-            <address class="footer-address">
-              <p>JasnyWynik Sp. z o.o.</p>
-              <p>ul. Przykładowa 1, 00-001 Warszawa</p>
-              <p class="email-line">
-                <a href="mailto:kontakt@example.com" class="nav-link">
-                  kontakt@example.com
-                </a>
-              </p>
-            </address>
-          </div>
+      <div class="container footer-grid">
+        <div>
+          <a href="index.html" class="logo">JasnyWynik</a>
+          <p class="footer-desc">Korepetycje z matematyki online – poziom podstawowy i rozszerzony.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Nawigacja</h2>
+          <ul class="footer-links">
+            <li><a href="index.html" class="nav-link">Strona główna</a></li>
+            <li><a href="korepetytorzy.html" class="nav-link">Korepetytorzy</a></li>
+            <li><a href="index.html#cennik" class="nav-link">Cennik</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Kontakt i dane firmy</h2>
+          <address class="footer-address">
+            <p>JasnyWynik Sp. z o.o.</p>
+            <p>ul. Przykładowa 1, 00-001 Warszawa</p>
+            <p class="email-line"><a href="mailto:kontakt@example.com" class="nav-link">kontakt@example.com</a></p>
+          </address>
         </div>
         <div class="footer-bottom">
-          &copy; <span id="current-year">2026</span> JasnyWynik. Wszelkie prawa
-          zastrzeżone.
+          &copy; <span id="current-year">2026</span> JasnyWynik. Wszelkie prawa zastrzeżone.
         </div>
       </div>
     </footer>
