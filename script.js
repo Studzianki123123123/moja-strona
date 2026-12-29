@@ -120,14 +120,6 @@ document.addEventListener("keydown", (event) => {
 if (contactForm && formStatus) {
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    const selectedOption = tutorSelect?.selectedOptions?.[0];
-    const chosenTutor = tutorSelect?.value || "";
-    const recipientEmail = selectedOption?.dataset.email || "";
-
-    if (!recipientEmail) {
-      formStatus.textContent = "Wybierz korepetytora.";
-      return;
-    }
 
     const data = new FormData(contactForm);
     const level = data.get("level") || "";
@@ -135,21 +127,37 @@ if (contactForm && formStatus) {
     const contact = data.get("contact") || "";
     const message = data.get("message") || "";
 
-    const subject = encodeURIComponent(
-      `Zapisy na korepetycje (${level}) – ${name}`
-    );
-    const body = encodeURIComponent(
-      [
-        `Korepetytor: ${chosenTutor}`,
-        `Poziom: ${level}`,
-        `Imię: ${name}`,
-        `Kontakt: ${contact}`,
-        `Wiadomość: ${message}`,
-      ].join("\n")
-    );
+    if (tutorSelect) {
+      const selectedOption = tutorSelect.selectedOptions?.[0];
+      const chosenTutor = tutorSelect.value || "";
+      const recipientEmail = selectedOption?.dataset.email || "";
 
-    const mailtoUrl = `mailto:${encodeURIComponent(recipientEmail)}?subject=${subject}&body=${body}`;
-    formStatus.textContent = `Otwieram pocztę do ${recipientEmail}...`;
-    window.location.href = mailtoUrl;
+      if (!recipientEmail) {
+        formStatus.textContent = "Wybierz korepetytora.";
+        return;
+      }
+
+      const subject = encodeURIComponent(
+        `Zapisy na korepetycje (${level}) – ${name}`
+      );
+      const body = encodeURIComponent(
+        [
+          `Korepetytor: ${chosenTutor}`,
+          `Poziom: ${level}`,
+          `Imię: ${name}`,
+          `Kontakt: ${contact}`,
+          `Wiadomość: ${message}`,
+        ].join("\n")
+      );
+
+      const mailtoUrl = `mailto:${encodeURIComponent(recipientEmail)}?subject=${subject}&body=${body}`;
+      formStatus.textContent = `Otwieram pocztę do ${recipientEmail}...`;
+      window.location.href = mailtoUrl;
+      return;
+    }
+
+    formStatus.textContent =
+      "Zgłoszenie zapisane lokalnie. Wybierz korepetytora na podstronie Korepetytorzy, aby wysłać je bezpośrednio na jego Gmail.";
+    contactForm.reset();
   });
 }
