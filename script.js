@@ -9,31 +9,34 @@ if (yearSpan) {
 }
 
 function setMenuOpen(isOpen) {
+  if (!toggleBtn || !mobileNav) return;
   toggleBtn.setAttribute("aria-expanded", String(isOpen));
   toggleBtn.setAttribute("aria-label", isOpen ? "Zamknij menu" : "Otwórz menu");
   mobileNav.classList.toggle("is-open", isOpen);
-  iconHamburger.style.display = isOpen ? "none" : "block";
-  iconClose.style.display = isOpen ? "block" : "none";
+  if (iconHamburger) iconHamburger.style.display = isOpen ? "none" : "block";
+  if (iconClose) iconClose.style.display = isOpen ? "block" : "none";
 }
 
-toggleBtn.addEventListener("click", () => {
-  const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
-  setMenuOpen(!isOpen);
-});
+if (toggleBtn) {
+  toggleBtn.addEventListener("click", () => {
+    const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+    setMenuOpen(!isOpen);
+  });
+}
 
-// Zamknięcie po kliknięciu linku w menu mobilnym
-mobileNav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => setMenuOpen(false));
-});
+if (mobileNav) {
+  mobileNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+}
 
-// Zamknięcie klawiszem Escape
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     setMenuOpen(false);
   }
 });
 
-// Filtrowanie korepetytorów po przedmiocie
+// Filtrowanie korepetytorów po przedmiocie (korepetytorzy.html)
 const filterButtons = document.querySelectorAll(".filter-btn");
 const tutorCards = document.querySelectorAll(".tutor-card");
 
@@ -53,3 +56,17 @@ if (filterButtons.length > 0 && tutorCards.length > 0) {
     });
   });
 }
+
+// Podgląd potwierdzenia formularza (do podpięcia pod Formspree/backend)
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+
+if (contactForm && formStatus) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    formStatus.textContent =
+      "Zgłoszenie zapisane lokalnie. Aby wysyłać je na maila, podepnij obsługę formularza (np. Formspree).";
+    contactForm.reset();
+  });
+}
+
