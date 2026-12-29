@@ -28,7 +28,12 @@ mobileNav.querySelectorAll("a").forEach((link) => {
 
 // Zamknięcie klawiszem Escape
 document.addEventListener("keydown", (event) => {
-  // Filtrowanie korepetytorów po przedmiocie
+  if (event.key === "Escape") {
+    setMenuOpen(false);
+  }
+});
+
+// Filtrowanie korepetytorów po przedmiocie
 const filterButtons = document.querySelectorAll(".filter-btn");
 const tutorCards = document.querySelectorAll(".tutor-card");
 
@@ -48,8 +53,3 @@ if (filterButtons.length > 0 && tutorCards.length > 0) {
     });
   });
 }
-
-  if (event.key === "Escape") {
-    setMenuOpen(false);
-  }
-});
