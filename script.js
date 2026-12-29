@@ -25,48 +25,65 @@ if (toggleBtn) {
 }
 
 if (mobileNav) {
-  mobileNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setMenuOpen(false));
+  mobileNav.querySelectorAll("a, button").forEach((el) => {
+    el.addEventListener("click", () => setMenuOpen(false));
+  });
+}
+
+// Okno (modal) zapisów
+const bookingModal = document.getElementById("booking-modal");
+const closeBookingBtn = document.getElementById("close-booking");
+const tutorSelect = document.getElementById("tutor-select");
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+
+function openBookingModal(tutorName = "") {
+  if (!bookingModal) return;
+  if (tutorSelect) {
+    tutorSelect.value = tutorName;
+  }
+  if (formStatus) formStatus.textContent = "";
+  bookingModal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeBookingModal() {
+  if (!bookingModal) return;
+  bookingModal.hidden = true;
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll(".open-booking").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    openBookingModal(btn.dataset.tutor || "");
+  });
+});
+
+if (closeBookingBtn) {
+  closeBookingBtn.addEventListener("click", closeBookingModal);
+}
+
+if (bookingModal) {
+  bookingModal.addEventListener("click", (event) => {
+    if (event.target === bookingModal) {
+      closeBookingModal();
+    }
   });
 }
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     setMenuOpen(false);
+    closeBookingModal();
   }
 });
-
-// Filtrowanie korepetytorów po przedmiocie (korepetytorzy.html)
-const filterButtons = document.querySelectorAll(".filter-btn");
-const tutorCards = document.querySelectorAll(".tutor-card");
-
-if (filterButtons.length > 0 && tutorCards.length > 0) {
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const selected = btn.dataset.filter;
-
-      filterButtons.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-
-      tutorCards.forEach((card) => {
-        const match =
-          selected === "wszystkie" || card.dataset.subject === selected;
-        card.classList.toggle("is-hidden", !match);
-      });
-    });
-  });
-}
-
-// Podgląd potwierdzenia formularza (do podpięcia pod Formspree/backend)
-const contactForm = document.getElementById("contact-form");
-const formStatus = document.getElementById("form-status");
 
 if (contactForm && formStatus) {
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    const chosenTutor = tutorSelect ? tutorSelect.value : "";
     formStatus.textContent =
-      "Zgłoszenie zapisane lokalnie. Aby wysyłać je na maila, podepnij obsługę formularza (np. Formspree).";
+      `Zgłoszenie do: ${chosenTutor} zapisane lokalnie. Aby wysyłać je na maila, podepnij np. Formspree.`;
     contactForm.reset();
   });
 }
-
