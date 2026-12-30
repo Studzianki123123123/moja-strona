@@ -121,8 +121,7 @@
         </div>
       </section>
 
-  <!-- Sekcja Oferta -->
-           <section id="oferta" class="surface-section">
+      <section id="oferta" class="surface-section">
         <div class="container">
           <span class="eyebrow">Jak pracujemy</span>
           <h2 class="page-title">Oferta i przebieg zajęć</h2>
@@ -152,7 +151,6 @@
         </div>
       </section>
 
-       <!-- Sekcja FAQ -->
       <section id="faq" class="surface-section">
         <div class="container">
           <span class="eyebrow">Najczęstsze pytania</span>
@@ -182,3 +180,86 @@
           </div>
         </div>
       </section>
+
+      <section id="kontakt">
+        <div class="container">
+          <span class="eyebrow">Pytania o korepetycje online</span>
+          <h2 class="page-title">Zadaj pytanie</h2>
+          <p class="page-subtitle">
+            Masz pytanie o zajęcia online, poziomy matematyki lub zasady współpracy?
+            Napisz – odpowiadamy zwykle w ciągu 24 godzin. Zapisy odbywają się na
+            profilach korepetytorów.
+          </p>
+
+          <form class="contact-form" id="contact-form">
+            <div class="form-row">
+              <label>
+                Imię (ucznia lub rodzica) *
+                <input type="text" name="name" required placeholder="np. Katarzyna" />
+              </label>
+              <label>
+                E-mail lub telefon *
+                <input type="text" name="contact" required placeholder="np. katarzyna@example.com" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Poziom matematyki
+                <select name="subject">
+                  <option value="matematyka-podstawowa">Matematyka podstawowa</option>
+                  <option value="matematyka-rozszerzona">Matematyka rozszerzona</option>
+                </select>
+              </label>
+              <label>
+                Tryb zajęć
+                <input type="text" name="mode" value="Korepetycje online" readonly />
+              </label>
+            </div>
+            <label>
+              Twoje pytanie
+              <textarea
+                name="message"
+                rows="4"
+                required
+                placeholder="np. Czy materiały z tablicy online są zapisywane po lekcji?"
+              ></textarea>
+            </label>
+            <button type="submit" class="btn-cta">Wyślij pytanie</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a href="#" class="logo">JasnyWynik</a>
+          <p class="footer-desc">Korepetycje z matematyki wyłącznie online – poziom podstawowy i rozszerzony.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Nawigacja</h2>
+          <ul class="footer-links">
+            <li><a href="#korepetytorzy" class="nav-link">Korepetytorzy</a></li>
+            <li><a href="korepetytorzy.html" class="nav-link">Pełna lista</a></li>
+            <li><a href="#oferta" class="nav-link">Oferta</a></li>
+            <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Kontakt i dane firmy</h2>
+          <address class="footer-address">
+            <p>JasnyWynik Sp. z o.o.</p>
+            <p>ul. Przykładowa 1, 00-001 Warszawa</p>
+            <p class="email-line"><a href="mailto:kontakt@example.com" class="nav-link">kontakt@example.com</a></p>
+          </address>
+        </div>
+        <div class="footer-bottom">
+          &copy; <span id="current-year">2026</span> JasnyWynik. Wszelkie prawa zastrzeżone.
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
