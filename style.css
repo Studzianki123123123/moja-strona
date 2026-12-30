@@ -261,7 +261,7 @@ section { scroll-margin-top: 4.5rem; padding-block: 4rem; }
 .tutor-links {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 14px;
 }
 
 .tutor-reviews-link {
