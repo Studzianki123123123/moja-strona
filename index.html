@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JasnyWynik – Korepetycje z matematyki online</title>
+    <title>Korepetytorzy – JasnyWynik</title>
     <meta
       name="description"
-      content="Indywidualne korepetycje z matematyki wyłącznie online: poziom podstawowy i rozszerzony."
+      content="Korepetytorzy matematyki wyłącznie online: poziom podstawowy i rozszerzony."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,15 +20,16 @@
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#" class="logo">JasnyWynik</a>
+        <a href="index.html" class="logo">JasnyWynik</a>
 
         <nav class="desktop-nav" aria-label="Nawigacja główna">
           <ul class="nav-list">
-            <li><a href="#korepetytorzy" class="nav-link">Korepetytorzy</a></li>
-            <li><a href="#oferta" class="nav-link">Oferta</a></li>
-            <li><a href="#faq" class="nav-link">FAQ</a></li>
-            <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+            <li><a href="korepetytorzy.html" class="nav-link" aria-current="page">Korepetytorzy</a></li>
+            <li><a href="index.html#oferta" class="nav-link">Oferta</a></li>
+            <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+            <li><a href="index.html#kontakt" class="nav-link">Kontakt</a></li>
           </ul>
+          <a href="korepetytor.html?id=anna-kowalska" class="btn-cta">Umów lekcję</a>
         </nav>
 
         <button
@@ -53,180 +54,76 @@
 
       <nav id="mobile-navigation" class="mobile-nav" aria-label="Nawigacja mobilna">
         <ul>
-          <li><a href="#korepetytorzy" class="nav-link">Korepetytorzy</a></li>
-          <li><a href="#oferta" class="nav-link">Oferta</a></li>
-          <li><a href="#faq" class="nav-link">FAQ</a></li>
-          <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+          <li><a href="korepetytorzy.html" class="nav-link" aria-current="page">Korepetytorzy</a></li>
+          <li><a href="index.html#oferta" class="nav-link">Oferta</a></li>
+          <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+          <li><a href="index.html#kontakt" class="nav-link">Kontakt</a></li>
+          <li><a href="korepetytor.html?id=anna-kowalska" class="btn-cta">Umów lekcję</a></li>
         </ul>
       </nav>
     </header>
 
     <main>
-      <section id="hero" class="hero">
-        <div class="container hero-grid">
-          <div class="hero-content">
-            <span class="eyebrow">Korepetycje online</span>
-            <h1 class="hero-title">Korepetycje z matematyki online, które domykają zaległości przed egzaminem</h1>
-            <p class="hero-subtitle">
-              Lekcje 1-na-1 z matematyki online na poziomie podstawowym i rozszerzonym. Konkretny plan nauki, materiały po zajęciach i jasne zasady bez zobowiązań na start.
-            </p>
-            <p class="trust-note">Wyłącznie online • Odpowiadamy zwykle w ciągu 24 h • Bez przedpłat za cały pakiet</p>
-          </div>
-
-          <div class="hero-visual">
-            <img src="hero.jpg" alt="Rozmowa i wspólna nauka podczas korepetycji online" class="hero-img" />
-          </div>
-        </div>
-      </section>
-
-      <section id="korepetytorzy">
+      <section class="page-hero">
         <div class="container">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">Zespół online</span>
-              <h2 class="page-title">Nasi korepetytorzy</h2>
-            </div>
-            <a href="korepetytorzy.html" class="btn-secondary">Dowiedz się więcej</a>
-          </div>
-
-          <div class="tutors-grid">
-            <article class="tutor-card">
-              <div class="tutor-card-header">
-                <div class="tutor-avatar" aria-hidden="true">AK</div>
-                <div>
-                  <h3 class="tutor-name">
-                    <a href="korepetytor.html?id=anna-kowalska" class="nav-link">Anna Kowalska</a>
-                  </h3>
-                  <p class="tutor-role">Matematyka • Matura podstawa i rozszerzenie</p>
-                </div>
-              </div>
-              <p class="tutor-role">Korepetycje online • 90 zł / 60 min</p>
-              <a href="korepetytor.html?id=anna-kowalska" class="btn-cta">Umów lekcję</a>
-            </article>
-
-            <article class="tutor-card">
-              <div class="tutor-card-header">
-                <div class="tutor-avatar" aria-hidden="true">KZ</div>
-                <div>
-                  <h3 class="tutor-name">
-                    <a href="korepetytor.html?id=konrad-zielinski" class="nav-link">Konrad Zieliński</a>
-                  </h3>
-                  <p class="tutor-role">Matematyka • Matura rozszerzona i podstawa</p>
-                </div>
-              </div>
-              <p class="tutor-role">Korepetycje online • 110 zł / 60 min</p>
-              <a href="korepetytor.html?id=konrad-zielinski" class="btn-cta">Umów lekcję</a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="oferta" class="surface-section">
-        <div class="container">
-          <span class="eyebrow">Jak pracujemy</span>
-          <h2 class="page-title">Oferta i przebieg zajęć</h2>
-          <div class="info-grid">
-            <article class="info-card">
-              <h3>Przygotowanie do matury i egzaminów</h3>
-              <p>
-                Praca na arkuszach, diagnoza braków na starcie i regularne
-                sprawdzanie postępów podczas lekcji online.
-              </p>
-            </article>
-            <article class="info-card">
-              <h3>Wsparcie bieżące i materiały</h3>
-              <p>
-                Notatki lub zadania po lekcji online oraz możliwość krótkiego
-                dopytania o problem przed klasówką.
-              </p>
-            </article>
-            <article class="info-card">
-              <h3>Wygodny tryb zajęć</h3>
-              <p>
-                Wyłącznie online – wspólna tablica bez skomplikowanej
-                konfiguracji w dostępnych terminach.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq" class="surface-section">
-        <div class="container">
-          <span class="eyebrow">Najczęstsze pytania</span>
-          <h2 class="page-title">FAQ</h2>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary>Czy potrzebuję specjalnego programu do lekcji online?</summary>
-              <p>
-                Nie – wystarczy komputer lub tablet z mikrofonem i przeglądarka.
-                Link do tablicy i spotkania dostajesz przed zajęciami.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>Jak wygląda pierwsza lekcja?</summary>
-              <p>
-                Zaczynamy od krótkiej diagnozy poziomu i celu (np. konkretny
-                dział lub egzamin), a potem przerabiamy pierwszy temat.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>Co dzieje się po wysłaniu formularza?</summary>
-              <p>
-                Dobieramy wolne okienka u wybranego korepetytora i odpisujemy z
-                propozycją terminów.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section id="kontakt">
-        <div class="container">
-          <span class="eyebrow">Pytania o korepetycje online</span>
-          <h2 class="page-title">Zadaj pytanie</h2>
+          <span class="eyebrow">Wyłącznie online</span>
+          <h1 class="page-title">Korepetytorzy matematyki</h1>
           <p class="page-subtitle">
-            Masz pytanie o zajęcia online, poziomy matematyki lub zasady współpracy?
-            Napisz – odpowiadamy zwykle w ciągu 24 godzin. Zapisy odbywają się na
-            profilach korepetytorów.
+            Zajęcia odbywają się wyłącznie online. Wybierz korepetytora, aby
+            przejść do jego profilu i umówić lekcję.
           </p>
+        </div>
+      </section>
 
-          <form class="contact-form" id="contact-form">
-            <div class="form-row">
-              <label>
-                Imię (ucznia lub rodzica) *
-                <input type="text" name="name" required placeholder="np. Katarzyna" />
-              </label>
-              <label>
-                E-mail lub telefon *
-                <input type="text" name="contact" required placeholder="np. katarzyna@example.com" />
-              </label>
+      <section class="tutors-section">
+        <div class="container tutors-grid">
+          <article class="tutor-card" data-subject="podstawowa">
+            <div class="tutor-card-header">
+              <div class="tutor-avatar" aria-hidden="true">AK</div>
+              <div>
+                <h2 class="tutor-name">
+                  <a href="korepetytor.html?id=anna-kowalska" class="nav-link">Anna Kowalska</a>
+                </h2>
+                <p class="tutor-role">Matematyka podstawowa i rozszerzona</p>
+              </div>
             </div>
-            <div class="form-row">
-              <label>
-                Poziom matematyki
-                <select name="subject">
-                  <option value="matematyka-podstawowa">Matematyka podstawowa</option>
-                  <option value="matematyka-rozszerzona">Matematyka rozszerzona</option>
-                </select>
-              </label>
-              <label>
-                Tryb zajęć
-                <input type="text" name="mode" value="Korepetycje online" readonly />
-              </label>
+            <div class="tutor-meta">
+              <span class="badge">Wyłącznie online</span>
             </div>
-            <label>
-              Twoje pytanie
-              <textarea
-                name="message"
-                rows="4"
-                required
-                placeholder="np. Czy materiały z tablicy online są zapisywane po lekcji?"
-              ></textarea>
-            </label>
-            <button type="submit" class="btn-cta">Wyślij pytanie</button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
+            <p class="tutor-bio">Rozkładam zadania na kroki, nadrabiam zaległości i ćwiczę arkusze maturalne online.</p>
+            <ul class="tutor-details">
+              <li>Stawka: 90 zł / 60 min</li>
+              <li>Tryb: wyłącznie online</li>
+            </ul>
+            <div class="tutor-footer">
+              <a href="index.html#kontakt" class="nav-link">Pytanie w formularzu</a>
+              <a href="korepetytor.html?id=anna-kowalska" class="btn-cta">Umów lekcję</a>
+            </div>
+          </article>
+
+          <article class="tutor-card" data-subject="rozszerzona">
+            <div class="tutor-card-header">
+              <div class="tutor-avatar" aria-hidden="true">KZ</div>
+              <div>
+                <h2 class="tutor-name">
+                  <a href="korepetytor.html?id=konrad-zielinski" class="nav-link">Konrad Zieliński</a>
+                </h2>
+                <p class="tutor-role">Matematyka rozszerzona i podstawowa</p>
+              </div>
+            </div>
+            <div class="tutor-meta">
+              <span class="badge">Wyłącznie online</span>
+            </div>
+            <p class="tutor-bio">Przygotowuję do matury rozszerzonej online: dowody, zadania otwarte, parametry i geometria.</p>
+            <ul class="tutor-details">
+              <li>Stawka: 110 zł / 60 min</li>
+              <li>Tryb: wyłącznie online</li>
+            </ul>
+            <div class="tutor-footer">
+              <a href="index.html#kontakt" class="nav-link">Pytanie w formularzu</a>
+              <a href="korepetytor.html?id=konrad-zielinski" class="btn-cta">Umów lekcję</a>
+            </div>
+          </article>
         </div>
       </section>
     </main>
@@ -234,16 +131,16 @@
     <footer class="site-footer">
       <div class="container footer-grid">
         <div>
-          <a href="#" class="logo">JasnyWynik</a>
+          <a href="index.html" class="logo">JasnyWynik</a>
           <p class="footer-desc">Korepetycje z matematyki wyłącznie online – poziom podstawowy i rozszerzony.</p>
         </div>
         <div>
           <h2 class="footer-heading">Nawigacja</h2>
           <ul class="footer-links">
-            <li><a href="#korepetytorzy" class="nav-link">Korepetytorzy</a></li>
-            <li><a href="korepetytorzy.html" class="nav-link">Pełna lista</a></li>
-            <li><a href="#oferta" class="nav-link">Oferta</a></li>
-            <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+            <li><a href="index.html" class="nav-link">Strona główna</a></li>
+            <li><a href="index.html#oferta" class="nav-link">Oferta</a></li>
+            <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+            <li><a href="index.html#kontakt" class="nav-link">Kontakt</a></li>
           </ul>
         </div>
         <div>
