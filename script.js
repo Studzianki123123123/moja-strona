@@ -10,7 +10,7 @@ const TUTORS = {
     bio: "Spokojne tłumaczenie krok po kroku, praca na arkuszach CKE i domknięcie zaległości przed maturą.",
     email: "igormalyszko6@gmail.com",
     phone: "884 800 997",
-    formEndpoint: "https://formspree.io/f/TWOJE_ID_IGORA",
+    formEndpoint: "https://formspree.io/f/xeaknbey",
     defaultLevel: "Matematyka podstawowa",
     highlights: [
       "Wspólna tablica online i podsumowanie po lekcji",
