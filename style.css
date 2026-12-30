@@ -250,4 +250,28 @@ section { scroll-margin-top: 4.5rem; padding-block: 4rem; }
   border: 2px solid rgba(90, 24, 154, 0.18);
   background: rgba(90, 24, 154, 0.08);
 }
+.tutor-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tutor-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tutor-reviews-link {
+  font-size: 0.9rem;
+  color: #5a189a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.tutor-reviews-link:hover {
+  text-decoration: underline;
+}
 
