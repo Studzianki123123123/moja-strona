@@ -239,3 +239,15 @@ section { scroll-margin-top: 4.5rem; padding-block: 4rem; }
 .footer-heading { margin: 0; font-size: 0.875rem; font-weight: 600; }
 .footer-links { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
 .footer-bottom { grid-column: 1 / -1; margin-top: 0; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.75rem; }
+/* Portrety korepetytorów (kafelki i profile) */
+.tutor-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  flex-shrink: 0;
+  border: 2px solid rgba(90, 24, 154, 0.18);
+  background: rgba(90, 24, 154, 0.08);
+}
+
