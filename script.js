@@ -10,6 +10,7 @@ const TUTORS = {
     bio: "Spokojne tłumaczenie krok po kroku, praca na arkuszach CKE i domknięcie zaległości przed maturą.",
     email: "igormalyszko6@gmail.com",
     phone: "884 800 997",
+    formEndpoint: "https://formspree.io/f/TWOJE_ID_IGORA",
     defaultLevel: "Matematyka podstawowa",
     highlights: [
       "Wspólna tablica online i podsumowanie po lekcji",
@@ -26,6 +27,7 @@ const TUTORS = {
     levels: "Poziomy: rozszerzony i podstawowy • Wyłącznie online",
     bio: "Skupiam się na zadaniach otwartych, dowodzeniu, parametrach i budowaniu pewności na egzaminie.",
     email: "konrad.kretowicz@example.com",
+    formEndpoint: "",
     defaultLevel: "Matematyka rozszerzona",
     highlights: [
       "Zaawansowane arkusze i zadania maturalne",
@@ -77,22 +79,46 @@ if (tutorProfileName && tutorBookingForm) {
   }
 
   const statusEl = document.getElementById("tutor-form-status");
-  tutorBookingForm.addEventListener("submit", (event) => {
+  tutorBookingForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = new FormData(tutorBookingForm);
-    const name = String(data.get("name") || "").trim();
-    const contact = String(data.get("contact") || "").trim();
-    const level = String(data.get("level") || "").trim();
-    const message = String(data.get("message") || "").trim();
+    const payload = {
+      tutor: tutor.name,
+      mode: "Wyłącznie online",
+      level: String(data.get("level") || "").trim(),
+      name: String(data.get("name") || "").trim(),
+      contact: String(data.get("contact") || "").trim(),
+      message: String(data.get("message") || "").trim(),
+    };
 
-    if (statusEl) statusEl.textContent = `Otwieram pocztę do ${tutor.name} (${tutor.email})...`;
-    openMailto(tutor.email, `Korepetycje online (${level}) – ${tutor.name}`, [
-      `Korepetytor: ${tutor.name}`,
-      "Tryb: Wyłącznie online",
-      `Poziom: ${level}`,
-      `Imię: ${name}`,
-      `Kontakt: ${contact}`,
-      `Wiadomość: ${message}`,
-    ]);
+    if (!tutor.formEndpoint) {
+      if (statusEl) statusEl.textContent = "Brak skonfigurowanego formularza dla tego korepetytora.";
+      return;
+    }
+
+    if (statusEl) statusEl.textContent = "Wysyłam zgłoszenie...";
+
+    try {
+      const response = await fetch(tutor.formEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) throw new Error("Błąd wysyłki");
+
+      tutorBookingForm.reset();
+      if (levelSelect) levelSelect.value = tutor.defaultLevel;
+      if (statusEl) {
+        statusEl.textContent = `Zgłoszenie zostało wysłane do ${tutor.name}.`;
+      }
+    } catch {
+      if (statusEl) {
+        statusEl.textContent = `Nie udało się wysłać formularza. Napisz bezpośrednio na ${tutor.email}.`;
+      }
+    }
   });
 }
